@@ -17,7 +17,7 @@ use controls_module::{
     tracklist::{Tracklist, TracklistType},
 };
 use core::fmt;
-use crossterm::event::{Event, EventStream, KeyCode, KeyEventKind};
+use crossterm::event::{Event, EventStream, KeyCode, KeyEventKind, KeyModifiers};
 use futures::StreamExt;
 use num_traits::ToPrimitive;
 use player_module::{
@@ -362,10 +362,6 @@ impl App {
                         self.push_popup(Overlay::TrackInfo(state));
                     }
                 }
-                KeyCode::Char('q') => {
-                    self.should_draw = true;
-                    self.exit();
-                }
                 KeyCode::Char('1') => {
                     self.navigate_to_favorites();
                     self.should_draw = true;
@@ -493,6 +489,12 @@ impl App {
     async fn handle_event(&mut self, event: Event) -> io::Result<()> {
         match event {
             Event::Key(key_event) if key_event.kind == KeyEventKind::Press => {
+                if key_event.code == KeyCode::Char('c')
+                    && key_event.modifiers.contains(KeyModifiers::CONTROL)
+                {
+                    self.should_draw = true;
+                    self.exit();
+                }
                 match &mut self.state {
                     AppState::Help => {
                         self.state = AppState::Normal;

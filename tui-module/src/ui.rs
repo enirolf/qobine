@@ -326,7 +326,7 @@ fn render_help(frame: &mut Frame, area: Rect) {
         ["Go to artist (album page)", "G"],
         ["Go to album / artist (track info)", "I / G"],
         ["Select playback device", "c"],
-        ["Exit", "q"],
+        ["Exit", "ctrl+c"],
     ];
 
     let rows: Vec<_> = rows.into_iter().map(Row::new).collect();
